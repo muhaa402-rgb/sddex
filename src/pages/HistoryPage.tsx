@@ -1,19 +1,22 @@
 import React from 'react';
 import type { HistoryEntry } from '../storage';
+import { filterRecentHistory } from '../domain/rental';
 
 interface Props {
   entries: HistoryEntry[];
 }
 
 export const HistoryPage: React.FC<Props> = ({ entries }) => {
+  const filteredEntries = filterRecentHistory(entries);
+
   return (
     <div style={{ padding: '16px', maxWidth: '600px', margin: '0 auto' }}>
       <h1>История поездок</h1>
-      {entries.length === 0 ? (
+      {filteredEntries.length === 0 ? (
         <p>Завершённых поездок пока нет.</p>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {entries.map((entry) => (
+          {filteredEntries.map((entry) => (
             <div
               key={entry.id}
               style={{

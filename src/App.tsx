@@ -96,10 +96,10 @@ function App() {
   };
 
   const onEndRide = (elapsedMinutes: number) => {
-    const { scooterId, initialCharge } = state.currentRide;
-    if (scooterId === null || initialCharge === null) return;
+    const { scooterId, initialCharge, startedAt } = state.currentRide;
+    if (scooterId === null || initialCharge === null || startedAt === null) return;
 
-    const price = calculatePrice(elapsedMinutes);
+    const price = calculatePrice(elapsedMinutes, startedAt);
     const finalCharge = calculateNewCharge(initialCharge, elapsedMinutes);
     const newStatus = getPostRideStatus(finalCharge);
 
@@ -112,7 +112,8 @@ function App() {
         date: new Date().toLocaleString('ru-RU'),
         scooterNumber: state.scooters.find(s => s.id === scooterId)!.number,
         durationMinutes: Math.max(0, Math.ceil(elapsedMinutes)),
-        priceKzt: price
+        priceKzt: price,
+        finishedAt: Date.now()
       }, ...state.history]
     };
     

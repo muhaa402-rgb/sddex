@@ -90,7 +90,7 @@ export const RidePage: React.FC<Props> = ({
             <p>Статус: Забронировано</p>
             {(() => {
               const elapsed = getElapsedMinutes(bookedAt);
-              const remaining = Math.max(0, 15 - elapsed);
+              const remaining = Math.max(0, 10 - elapsed);
               
               return (
                 <>
@@ -110,7 +110,7 @@ export const RidePage: React.FC<Props> = ({
             <p>Статус: В поездке</p>
             {(() => {
               const elapsed = getElapsedMinutes(startedAt);
-              const price = calculatePrice(elapsed);
+              const price = calculatePrice(elapsed, startedAt);
               const charge = calculateNewCharge(initialCharge, elapsed);
               
               return (

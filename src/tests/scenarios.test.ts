@@ -6,7 +6,8 @@ import {
   getPostRideStatus,
   isBookingExpired,
   shouldShowWarning,
-  transitionRide
+  transitionRide,
+  filterRecentHistory
 } from '../domain/rental';
 import type { Scooter } from '../domain/rental';
 
@@ -16,8 +17,8 @@ describe('Сценарии', () => {
     expect(canBook(scooter, false)).toBe(false);
   });
 
-  it('Сценарий 2. Автоматическое снятие брони через 15 минут', () => {
-    expect(isBookingExpired(15)).toBe(true);
+  it('Сценарий 2. Автоматическое снятие брони через 10 минут', () => {
+    expect(isBookingExpired(10)).toBe(true);
     expect(transitionRide('забронирована', 'expireBooking')).toBe('отменена');
   });
 
@@ -37,6 +38,27 @@ describe('Сценарии', () => {
     const minutes = 3;
     const finalCharge = calculateNewCharge(initialCharge, minutes); // 19
     expect(getPostRideStatus(finalCharge)).toBe('на обслуживании');
+  });
+
+  it('Сценарий 6. Расчёт цены по ночному тарифу с 22:00 до 06:00', () => {
+    const minutes = 3;
+    const nightTime = new Date('2023-10-27T23:15:00').getTime();
+    expect(calculatePrice(minutes, nightTime)).toBe(410); // 200 + 3 * 70
+  });
+
+  it('Сценарий 7. Отображение в истории только поездок за последние 30 дней', () => {
+    const now = new Date('2023-10-27T12:00:00').getTime();
+    const thirtyDaysAgo = now - 30 * 24 * 60 * 60 * 1000;
+    const thirtyDaysAndOneMinuteAgo = thirtyDaysAgo - 60 * 1000;
+    
+    const entries = [
+      { id: '1', finishedAt: thirtyDaysAgo },
+      { id: '2', finishedAt: thirtyDaysAndOneMinuteAgo }
+    ];
+    
+    const filtered = filterRecentHistory(entries, now);
+    expect(filtered.length).toBe(1);
+    expect(filtered[0].id).toBe('1');
   });
 });
 
@@ -81,6 +103,25 @@ describe('Таблица примеров и краевых случаев', () 
     expect(calculateNewCharge(100, minutes)).toBe(0);
     expect(shouldShowWarning(minutes)).toBe(true);
     expect(getPostRideStatus(0)).toBe('на обслуживании');
+  });
+});
+
+describe('Граничные проверки ночного тарифа', () => {
+  it('05:59 - ночной тариф', () => {
+    const time = new Date('2023-10-27T05:59:00').getTime();
+    expect(calculatePrice(1, time)).toBe(270); // 200 + 70
+  });
+  it('06:00 - дневной тариф', () => {
+    const time = new Date('2023-10-27T06:00:00').getTime();
+    expect(calculatePrice(1, time)).toBe(250); // 200 + 50
+  });
+  it('21:59 - дневной тариф', () => {
+    const time = new Date('2023-10-27T21:59:00').getTime();
+    expect(calculatePrice(1, time)).toBe(250); // 200 + 50
+  });
+  it('22:00 - ночной тариф', () => {
+    const time = new Date('2023-10-27T22:00:00').getTime();
+    expect(calculatePrice(1, time)).toBe(270); // 200 + 70
   });
 });
 

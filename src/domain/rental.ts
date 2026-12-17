@@ -18,12 +18,21 @@ export function canBook(scooter: Scooter, hasActiveBookingOrRide: boolean): bool
 }
 
 /**
- * Расчёт цены поездки
- * 200 + 50 * начатые минуты
+ * Получение ставки за минуту (50 или 70)
  */
-export function calculatePrice(minutes: number): number {
+export function getMinuteRate(startedAtMs: number): number {
+  const hour = new Date(startedAtMs).getHours();
+  return (hour >= 22 || hour < 6) ? 70 : 50;
+}
+
+/**
+ * Расчёт цены поездки
+ * 200 + ставка * начатые минуты
+ */
+export function calculatePrice(minutes: number, startedAtMs?: number): number {
   const roundedMinutes = Math.max(0, Math.ceil(minutes));
-  return 200 + 50 * roundedMinutes;
+  const rate = startedAtMs ? getMinuteRate(startedAtMs) : 50;
+  return 200 + rate * roundedMinutes;
 }
 
 /**
@@ -43,10 +52,10 @@ export function getPostRideStatus(finalCharge: number): ScooterStatus {
 }
 
 /**
- * Проверка истечения брони (15 минут)
+ * Проверка истечения брони (10 минут)
  */
 export function isBookingExpired(minutesSinceBooking: number): boolean {
-  return minutesSinceBooking >= 15;
+  return minutesSinceBooking >= 10;
 }
 
 /**
@@ -54,6 +63,14 @@ export function isBookingExpired(minutesSinceBooking: number): boolean {
  */
 export function shouldShowWarning(minutesOfRide: number): boolean {
   return minutesOfRide > 120;
+}
+
+/**
+ * Фильтрация истории за последние 30 дней
+ */
+export function filterRecentHistory<T extends { finishedAt?: number }>(entries: T[], nowMs: number = Date.now()): T[] {
+  const MS_IN_30_DAYS = 30 * 24 * 60 * 60 * 1000;
+  return entries.filter(e => !e.finishedAt || (nowMs - e.finishedAt <= MS_IN_30_DAYS));
 }
 
 /**

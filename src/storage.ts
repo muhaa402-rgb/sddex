@@ -7,6 +7,7 @@ export interface HistoryEntry {
   scooterNumber: string;
   durationMinutes: number;
   priceKzt: number;
+  finishedAt?: number;
 }
 
 export interface AppState {
