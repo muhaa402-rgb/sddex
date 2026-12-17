@@ -1,0 +1,22 @@
+[
+  { "id": 1, "number": "SC-001", "charge": 100, "status": "свободен" },
+  { "id": 2, "number": "SC-002", "charge": 15, "status": "на обслуживании" },
+  { "id": 3, "number": "SC-003", "charge": 80, "status": "свободен" },
+  { "id": 4, "number": "SC-004", "charge": 50, "status": "забронирован" },
+  { "id": 5, "number": "SC-005", "charge": 10, "status": "на обслуживании" },
+  { "id": 6, "number": "SC-006", "charge": 90, "status": "свободен" },
+  { "id": 7, "number": "SC-007", "charge": 30, "status": "в поездке" },
+  { "id": 8, "number": "SC-008", "charge": 18, "status": "на обслуживании" },
+  { "id": 9, "number": "SC-009", "charge": 70, "status": "свободен" },
+  { "id": 10, "number": "SC-010", "charge": 5, "status": "на обслуживании" },
+  { "id": 11, "number": "SC-011", "charge": 60, "status": "свободен" },
+  { "id": 12, "number": "SC-012", "charge": 25, "status": "свободен" },
+  { "id": 13, "number": "SC-013", "charge": 19, "status": "на обслуживании" },
+  { "id": 14, "number": "SC-014", "charge": 40, "status": "забронирован" },
+  { "id": 15, "number": "SC-015", "charge": 85, "status": "свободен" },
+  { "id": 16, "number": "SC-016", "charge": 12, "status": "на обслуживании" },
+  { "id": 17, "number": "SC-017", "charge": 55, "status": "в поездке" },
+  { "id": 18, "number": "SC-018", "charge": 95, "status": "свободен" },
+  { "id": 19, "number": "SC-019", "charge": 2, "status": "на обслуживании" },
+  { "id": 20, "number": "SC-020", "charge": 45, "status": "свободен" }
+]
